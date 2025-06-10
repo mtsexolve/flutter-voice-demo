@@ -109,10 +109,10 @@ packages:
     dependency: "direct main"
     description:
       name: exolve_voice_sdk
-      sha256: "29bc84d44f2042d670e4e9a5549bb306b8b213af332cbc9627a18116a0c97e82"
+      sha256: fbbe033e2502774ee59ed2c27a78931a9b5474ef42d7144e93fc1d36fadacc4b
       url: "https://pub.dev"
     source: hosted
-    version: "1.11.0"
+    version: "1.12.0"
   fake_async:
     dependency: transitive
     description:

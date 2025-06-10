@@ -68,6 +68,10 @@ interface class ITelecomManager {
     throw UnimplementedError('makeCall() has not been implemented.');
   }
 
+  Future<void> makeCallWithExtraContext({required String number,required String extraContext}) async {
+    throw UnimplementedError('makeCallWithExtraContext() has not been implemented.');
+  }
+
   Future<void> accept({required String callId}) async {
     throw UnimplementedError('accept() has not been implemented.');
   }

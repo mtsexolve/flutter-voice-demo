@@ -12,6 +12,7 @@ class CallItemState {
   final CallState callState;
   final int startTime;
   final double qualityRating;
+  final String extraContext;
 
   const CallItemState({
     required this.callId,
@@ -24,6 +25,7 @@ class CallItemState {
     required this.callState,
     required this.startTime,
     required this.qualityRating,
+    required this.extraContext,
   });
 
   CallItemState.copy({
@@ -38,6 +40,7 @@ class CallItemState {
       CallState? callState,
       int? startTime,
       double? qualityRating,
+      String? extraContext,
     }) : callId = callId ?? copied.callId,
       number = number ?? copied.number,
       formattedNumber = formattedNumber ?? copied.formattedNumber,
@@ -47,7 +50,8 @@ class CallItemState {
       isInConference = isInConference ?? copied.isInConference,
       callState = callState ?? copied.callState,
       startTime = startTime ?? copied.startTime,
-      qualityRating = qualityRating ?? copied.qualityRating;
+      qualityRating = qualityRating ?? copied.qualityRating,
+      extraContext = extraContext ?? copied.extraContext;
 }
 
 class CallScreenState {

@@ -147,6 +147,12 @@ class TelecomManager implements ITelecomManager {
   }
 
   @override
+  Future<void> makeCallWithExtraContext({required String number, required String extraContext}) async {
+    log('TelecomManager: makeCallWithExtraContext to number = $number with extraContext = $extraContext');
+    callClient.makeCallWithExtraContext(number: number, extraContext: extraContext);
+  }
+
+  @override
   Stream<RegistrationEvent>? subscribeOnRegistrationEvents() {
     log('TelecomManager: subscribeOnRegistrationEvents');
     return _registrationStream;

@@ -9,7 +9,8 @@ class CallMapper {
         "\n  number = ${mappied.number}, formattedNumber = ${mappied.formattedNumber}, active = ${mappied.callState == CallState.connected} \n"
         " muted = ${mappied.isMuted}"
         " isOut = ${mappied.isOutDirection} \n  isInCOnf = ${mappied.isInConference}"
-        " callstate = ${mappied.callState}");
+        " callstate = ${mappied.callState}"
+        " extraContext = ${mappied.extraContext}");
     return CallItemState(
       callId: mappied.id ?? "none",
       number: mappied.number ?? "none",
@@ -21,6 +22,7 @@ class CallMapper {
       callState: mappied.callState ?? CallState.error,
       startTime: oldState != null ? oldState.startTime : -1,
       qualityRating: oldState != null ? oldState.qualityRating : -1,
+      extraContext: mappied.extraContext ?? "",
     );
 
   }
