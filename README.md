@@ -16,7 +16,7 @@ flutter pub get
 
 1. Включите Swift Package Manager командой `flutter config --enable-swift-package-manager`.
 2. Для запуска на симуляторе iOS 15.0 или новее выполните `flutter run` и выберите симулятор.
-3. Для запуска на устройстве откройте `ios/Runner.xcworkspace` в Xcode. Во вкладке **Signing & Capabilities** выберите свою команду для подписи приложения и настройте **Push Notifications**.
+3. Для запуска на устройстве откройте `ios/Runner.xcworkspace` в Xcode и выберите цель **Runner**. Во вкладке **Signing & Capabilities** укажите Bundle Identifier, зарегистрированный в вашей команде Apple Developer, и выберите эту команду. Включите автоматическую подпись или укажите свой provisioning profile. Настройте **Push Notifications** для выбранного Bundle Identifier.
 
 ## Сборка и запуск приложения под Android
 
@@ -24,20 +24,22 @@ flutter pub get
 
 1. Добавьте в `~/.gradle/gradle.properties` данные для доступа к GitHub Packages:
 
-```text
-gpr.user=YOUR_GITHUB_USERNAME
-gpr.key=YOUR_GITHUB_TOKEN
-```
+   ```text
+   gpr.user=YOUR_GITHUB_USERNAME
+   gpr.key=YOUR_GITHUB_TOKEN
+   ```
 
 2. Укажите в `android/keystore.properties` параметры своего Android-ключа `storeFile`, `storePassword`, `keyAlias` и `keyPassword`. Для тестовой сборки можно использовать ключ отладочной подписи.
-3. Запустите сборку под Firebase:
+3. Выберите вариант сборки.
 
-```text
-flutter run --flavor google
-```
-Для сборки под HMS выполните:
+   **Firebase**
 
-```text
-flutter run --flavor huawei
-```
-для сборки под HMS.
+   ```sh
+   flutter run --flavor google
+   ```
+
+   **HMS**
+
+   ```sh
+   flutter run --flavor huawei
+   ```
