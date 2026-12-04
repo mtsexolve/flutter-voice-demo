@@ -19,27 +19,22 @@ class AccountState implements Equatable {
     RegistrationState? registrationState,
     String? login,
     String? password,
-    String? pushToken
-  }) :
-      registrationState = registrationState ?? copied.registrationState,
-      login = login ?? copied.login,
-      password = password ?? copied.password,
-      pushToken = pushToken ?? copied.pushToken;
+    String? pushToken,
+  }) : registrationState = registrationState ?? copied.registrationState,
+       login = login ?? copied.login,
+       password = password ?? copied.password,
+       pushToken = pushToken ?? copied.pushToken;
 
   const AccountState.initial(
-      this.login, this.password,
-      {
-        this.registrationState = RegistrationState.notRegistered,
-        this.pushToken = "",
-      });
+    this.login,
+    this.password, {
+    this.registrationState = RegistrationState.notRegistered,
+    this.pushToken = "",
+  });
 
   @override
-  List<Object?> get props => [
-    registrationState,
-    pushToken
-  ];
+  List<Object?> get props => [registrationState, pushToken];
 
   @override
   bool? get stringify => true;
 }
-

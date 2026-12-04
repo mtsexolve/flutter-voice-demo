@@ -2,7 +2,9 @@ import 'package:exolve_voice_sdk/communicator/registration/registration_event.da
 import 'package:exolve_voice_sdk/communicator/registration/registration_state.dart';
 
 class RegistrationMapper {
-  static RegistrationState fromRegistrationEventToState({required RegistrationEvent event}) {
+  static RegistrationState fromRegistrationEventToState({
+    required RegistrationEvent event,
+  }) {
     if (event is RegistrationRegisteredEvent) {
       return RegistrationState.registered;
     }

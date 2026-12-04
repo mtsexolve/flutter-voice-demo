@@ -1,10 +1,12 @@
 buildscript {
 
-    ext.kotlin_version = '1.9.0'
+    ext.kotlin_version = '2.4.20'
     repositories {
         google()
         mavenCentral()
-        maven { url 'https://developer.huawei.com/repo/' }
+        if (getGradle().getStartParameter().getTaskRequests().toString().contains("Huawei") and !(getGradle().getStartParameter().getTaskRequests().toString().contains("Google"))) {
+            maven { url 'https://developer.huawei.com/repo/' }
+        }
     }
 
     dependencies {
@@ -15,8 +17,8 @@ buildscript {
             classpath 'com.google.gms:google-services:4.3.15'
             println("init google dependencies")
         }
-        classpath 'com.android.tools.build:gradle:8.7.1'
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.0"
+        classpath 'com.android.tools.build:gradle:9.3.1'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
     }
 }
 
@@ -24,7 +26,9 @@ allprojects {
     repositories {
         google()
         mavenCentral()
-        maven { url 'https://developer.huawei.com/repo/' }
+        if (getGradle().getStartParameter().getTaskRequests().toString().contains("Huawei") and !(getGradle().getStartParameter().getTaskRequests().toString().contains("Google"))) {
+            maven { url 'https://developer.huawei.com/repo/' }
+        }
 
         maven {
             url = uri("https://maven.pkg.github.com/mtsexolve/mobile-voice-sdk")

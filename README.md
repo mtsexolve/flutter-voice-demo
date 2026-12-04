@@ -6,38 +6,36 @@
 
 ## Предварительно настроенное окружение
 
-Предполагается, что предварительно установлен flutter и в папке с приложением выполнена команда:
-```text
+Для сборки с версиями зависимостей из `pubspec.lock` используйте Flutter 3.47.0 или новее с Dart от 3.13 до 4.0. Из корня проекта выполните:
+
+```sh
 flutter pub get
 ```
 
 ## Сборка приложения под iOS
 
-1. Открыть проект ios/Runner.xcworkspace в Xcode
-2. Добавить информацию во вкладке "Signing & Capabilities" о подписи приложения
-3. Добавить "Push Notifications" во вкладке "Signing & Capabilities" через кнопку "+ Capability"
-4. Зайти через терминал в папку с приложением и выполнить команды
-```text
-cd ios
-pod update
-```
-5. Можно начать собирать проект. Проект можно собрать и для симулятора и для телефона
+1. Включите Swift Package Manager командой `flutter config --enable-swift-package-manager`.
+2. Для запуска на симуляторе iOS 15.0 или новее выполните `flutter run` и выберите симулятор.
+3. Для запуска на устройстве откройте `ios/Runner.xcworkspace` в Xcode. Во вкладке **Signing & Capabilities** выберите свою команду для подписи приложения и настройте **Push Notifications**.
 
 ## Сборка и запуск приложения под Android
 
-1. Добавить в  ~/.gradle/gradle.properties авторизационные данные для GitHub:
+Для сборки нужны JDK 17 и Android SDK 36.
+
+1. Добавьте в `~/.gradle/gradle.properties` данные для доступа к GitHub Packages:
 
 ```text
 gpr.user=YOUR_GITHUB_USERNAME
 gpr.key=YOUR_GITHUB_TOKEN
 ```
 
-2. Выполнить команду
+2. Укажите в `android/keystore.properties` параметры своего Android-ключа `storeFile`, `storePassword`, `keyAlias` и `keyPassword`. Для тестовой сборки можно использовать ключ отладочной подписи.
+3. Запустите сборку под Firebase:
 
 ```text
-flutter run --flavor google 
+flutter run --flavor google
 ```
-для сборки под Firebase либо
+Для сборки под HMS выполните:
 
 ```text
 flutter run --flavor huawei

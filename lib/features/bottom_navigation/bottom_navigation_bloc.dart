@@ -4,20 +4,25 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 part 'bottom_navigation_event.dart';
 part 'bottom_navigation_state.dart';
 
-class BottomNavigationBloc extends Bloc<BottomNavigationEvent, BottomNavigationState> {
-  BottomNavigationBloc() : super(const BottomNavigationState.initial()){
+class BottomNavigationBloc
+    extends Bloc<BottomNavigationEvent, BottomNavigationState> {
+  BottomNavigationBloc() : super(const BottomNavigationState.initial()) {
     on<TabChangedEvent>((event, emit) {
-      emit(BottomNavigationState(
+      emit(
+        BottomNavigationState(
           currentIndex: event.newIndex,
-          shouldShowNavBar: state.shouldShowNavBar
-      ));
+          shouldShowNavBar: state.shouldShowNavBar,
+        ),
+      );
     });
 
     on<ShouldShowNavBarEvent>((event, emit) {
-      emit(BottomNavigationState(
+      emit(
+        BottomNavigationState(
           currentIndex: state.currentIndex,
-          shouldShowNavBar: event.shouldShowNavBar
-      ));
+          shouldShowNavBar: event.shouldShowNavBar,
+        ),
+      );
     });
   }
 }

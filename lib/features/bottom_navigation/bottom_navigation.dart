@@ -51,6 +51,4 @@ class BottomNavigation extends StatelessWidget {
       items: barItems,
     );
   }
-
 }
-

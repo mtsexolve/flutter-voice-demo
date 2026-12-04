@@ -14,10 +14,13 @@ class SelectorView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     log('NEW SELECTOR');
-    return BlocBuilder<SelectorBloc, SelectorState>(builder: (context, state) {
-        var showCalls = state.hasOngoingCall
-            && state.selectorOverride == SelectorOverride.none;
+    return BlocBuilder<SelectorBloc, SelectorState>(
+      builder: (context, state) {
+        var showCalls =
+            state.hasOngoingCall &&
+            state.selectorOverride == SelectorOverride.none;
         return showCalls ? callScreen : navigationView;
-      });
+      },
+    );
   }
 }

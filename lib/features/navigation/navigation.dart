@@ -7,10 +7,10 @@ import 'package:flutter_voice_example/features/bottom_navigation/bottom_navigati
 import 'package:flutter_voice_example/features/bottom_navigation/bottom_navigation_bloc.dart';
 
 class NavigationView extends StatelessWidget {
-  final List<StatelessWidget> screens = const [
+  final List<Widget> screens = const [
     Dialer(key: ValueKey('call')),
     Account(),
-    Settings()
+    Settings(),
   ];
 
   const NavigationView({super.key});
@@ -18,18 +18,15 @@ class NavigationView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<BottomNavigationBloc, BottomNavigationState>(
-        builder: (context, state) {
-          var i = state.currentIndex;
-          return Column(
-            children: [
-              Expanded(
-                child: screens[i]
-              ),
-              BottomNavigation(currentIndex: i)
-            ]
-          );
-        }
+      builder: (context, state) {
+        var i = state.currentIndex;
+        return Column(
+          children: [
+            Expanded(child: screens[i]),
+            BottomNavigation(currentIndex: i),
+          ],
+        );
+      },
     );
   }
 }
-

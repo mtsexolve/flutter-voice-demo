@@ -1,0 +1,14 @@
+{
+  "pins" : [
+    {
+      "identity" : "mobile-voice-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/mtsexolve/mobile-voice-sdk.git",
+      "state" : {
+        "revision" : "a5e5973c1eda6267c8e9558140008ccf811b152d",
+        "version" : "1.16.2"
+      }
+    }
+  ],
+  "version" : 2
+}

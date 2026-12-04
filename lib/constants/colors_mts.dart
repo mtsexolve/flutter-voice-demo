@@ -11,4 +11,4 @@ class ColorsMts {
   static const callCardNumberLabel = Color(0xff1D2023);
   static const mtsButtonAcceptGreen = Color(0xff26CD58);
   static const mtsButton = Color(0xff1D2023);
- }
+}

@@ -23,28 +23,36 @@ class DataField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: Theme.of(context).textTheme.titleSmall,
-        ),
-        const SizedBox(height: 8,),
+        Text(label, style: Theme.of(context).textTheme.titleSmall),
+        const SizedBox(height: 8),
         TextFormField(
           initialValue: text,
           onChanged: (text) {
-            context.read<AccountBloc>().add(TextFieldChangedEvent(name: name, inputText: text));
+            context.read<AccountBloc>().add(
+              TextFieldChangedEvent(name: name, inputText: text),
+            );
           },
           decoration: InputDecoration(
             filled: true,
             fillColor: ColorsMts.mtsBgGrey,
             enabledBorder: OutlineInputBorder(
-              borderSide: const BorderSide(color: ColorsMts.mtsGrey, width: 1.0),
+              borderSide: const BorderSide(
+                color: ColorsMts.mtsGrey,
+                width: 1.0,
+              ),
               borderRadius: BorderRadius.circular(8.0),
             ),
             hintText: hint,
             hintStyle: Theme.of(context).textTheme.titleSmall,
-            contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
-            focusedBorder:OutlineInputBorder(
-              borderSide: const BorderSide(color: ColorsMts.mtsGrey, width: 2.0),
+            contentPadding: const EdgeInsets.symmetric(
+              vertical: 16,
+              horizontal: 8,
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderSide: const BorderSide(
+                color: ColorsMts.mtsGrey,
+                width: 2.0,
+              ),
               borderRadius: BorderRadius.circular(8.0),
             ),
           ),
@@ -54,5 +62,4 @@ class DataField extends StatelessWidget {
       ],
     );
   }
-
 }

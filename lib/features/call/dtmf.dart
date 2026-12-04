@@ -7,7 +7,7 @@ import 'call_bloc.dart';
 
 class Dtmf extends StatelessWidget {
   final CallScreenState state;
-  const Dtmf({Key? key, required this.state}): super(key: key);
+  const Dtmf({Key? key, required this.state}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -32,29 +32,42 @@ class Dtmf extends StatelessWidget {
             top: 16,
             bottom: 8,
           ),
-          child: DialKeyboard(dialButtonPressed: (String key){
-            context.read<CallBloc>().add(DtmfKeyboardKeyPressedEvent(
-                state: state,
-                callId: state.selectedCallId ?? "",
-                sequence: key
-            ));
-          }),
+          child: DialKeyboard(
+            dialButtonPressed: (String key) {
+              final currentState = context.read<CallBloc>().state;
+              final activeCallId =
+                  currentState.controlTargets.firstOrNull?.callId;
+              if (activeCallId == null) {
+                return;
+              }
+              context.read<CallBloc>().add(
+                DtmfKeyboardKeyPressedEvent(
+                  state: currentState,
+                  callId: activeCallId,
+                  sequence: key,
+                ),
+              );
+            },
+          ),
         ),
-    //    const SizedBox(height: 16),
+        //    const SizedBox(height: 16),
         OutlinedButton(
           onPressed: () {
-            context.read<CallBloc>().add(CallScreenViewChangedEvent(
-                state: state, callScreenView: CallScreenView.call
-            ));
+            context.read<CallBloc>().add(
+              CallScreenViewChangedEvent(callScreenView: CallScreenView.call),
+            );
           },
           style: ThemesMts.callKeyGrey,
           child: Transform.rotate(
             angle: -90 * 3.14 / 180,
-            child: const Icon(CupertinoIcons.back, color: Colors.black,size: 32 ,),
+            child: const Icon(
+              CupertinoIcons.back,
+              color: Colors.black,
+              size: 32,
+            ),
           ),
         ),
       ],
     );
   }
-
 }

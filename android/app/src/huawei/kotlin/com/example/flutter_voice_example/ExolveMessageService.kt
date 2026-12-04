@@ -1,4 +1,4 @@
-  package com.example.flutter_voice_example
+package com.example.flutter_voice_example
 
 import com.huawei.agconnect.AGConnectOptionsBuilder
 import com.huawei.hms.aaid.HmsInstanceId
@@ -6,10 +6,7 @@ import com.huawei.hms.push.HmsMessageService
 import com.huawei.hms.push.HmsMessaging
 import com.huawei.hms.push.RemoteMessage
 import android.content.Context
-import android.os.Build
-import android.text.TextUtils
 import android.util.Log
-import androidx.annotation.RequiresApi
 import com.exolve.fluttervoicesdk.PushProvider
 
 import kotlinx.coroutines.CoroutineScope
@@ -27,37 +24,40 @@ class ExolveMessageService : HmsMessageService(), MessageService {
         PushProvider.processPushNotification(this, p0?.data.toString())
     }
 
-    override fun onNewToken(p0: String?) {
-        super.onNewToken(p0)
-        Log.d(EXOLVE_MESSAGE_SERVICE, "ExolveMessageService:HMS OnNewToken token = $p0")
-        p0?.let { PushProvider.setPushToken(context = this, token = p0, pushType = PushProvider.PushType.HMS) }
+    override fun onNewToken(token: String?) {
+        super.onNewToken(token)
+        updateToken(this, token, PushProvider.PushType.HMS)
     }
 
-    override fun enableMessageService(context: Context): Boolean {
-        var result = false
+    override fun enableMessageService(context: Context) {
+        val appContext = context.applicationContext
         CoroutineScope(Dispatchers.IO).launch {
-            HmsMessaging.getInstance(context).turnOnPush().addOnCompleteListener { task ->
-                // Obtain the result.
+            HmsMessaging.getInstance(appContext).turnOnPush().addOnCompleteListener { task ->
                 if (task.isSuccessful) {
-                    result = true
                     Log.i(EXOLVE_MESSAGE_SERVICE, "ExolveMessageService:HMS enableMessageService is successfully.")
                 } else {
                     Log.w(EXOLVE_MESSAGE_SERVICE, "ExolveMessageService:HMS enableMessageService is failed", task.exception)
                 }
             }
-            try {
-                val appId = AGConnectOptionsBuilder().build(context).getString("client/app_id")
-                val token = HmsInstanceId.getInstance(context).getToken(appId, "HCM")
-                if (!TextUtils.isEmpty(token)) {
-                    Log.d(EXOLVE_MESSAGE_SERVICE, "ExolveMessageService:HMS enableMessageService: got token: $token")
-                    storeToken(context, token)
-                    broadcastToken(context, token)
-                }
-            } catch (e: Exception) {
-                Log.d(EXOLVE_MESSAGE_SERVICE, "ExolveMessageService:HMS enableMessageService: getToken failed, $e")
-            }
+            fetchToken(appContext)
         }
-        return result
+    }
+
+    override fun requestToken(context: Context) {
+        val appContext = context.applicationContext
+        CoroutineScope(Dispatchers.IO).launch {
+            fetchToken(appContext)
+        }
+    }
+
+    private fun fetchToken(context: Context) {
+        try {
+            val appId = AGConnectOptionsBuilder().build(context).getString("client/app_id")
+            val token = HmsInstanceId.getInstance(context).getToken(appId, HmsMessaging.DEFAULT_TOKEN_SCOPE)
+            updateToken(context, token, PushProvider.PushType.HMS)
+        } catch (e: Exception) {
+            Log.w(EXOLVE_MESSAGE_SERVICE, "ExolveMessageService:HMS getToken failed", e)
+        }
     }
 
     override fun onTokenError(p0: java.lang.Exception?) {

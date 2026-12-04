@@ -5,19 +5,12 @@ class Account extends Equatable {
   final String? password;
   const Account({required this.login, required this.password});
 
-  Account.fromJson(Map<String, dynamic> json) :
-    login = json['login'],
-    password = json['password'];
+  Account.fromJson(Map<String, dynamic> json)
+    : login = json['login'],
+      password = json['password'];
 
   @override
-  List<Object?> get props => [
-    login,
-    password,
-  ];
+  List<Object?> get props => [login, password];
 
-  Map<String, dynamic> toJson() => {
-    'login': login,
-    'password': password,
-  };
+  Map<String, dynamic> toJson() => {'login': login, 'password': password};
 }
-

@@ -1,12 +1,6 @@
 import 'dart:developer';
 
-enum TelecomEventType {
-  callNew,
-  callHold,
-  callResume,
-  callTerminate,
-  callMute
-}
+enum TelecomEventType { callNew, callHold, callResume, callTerminate, callMute }
 
 class TelecomEvent {
   final String callId;

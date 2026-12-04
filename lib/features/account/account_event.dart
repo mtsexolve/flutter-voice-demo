@@ -3,14 +3,14 @@ part of 'account_bloc.dart';
 @immutable
 abstract class AccountEvent {}
 
-class ActivateSipAccountEvent extends AccountEvent{}
+class ActivateSipAccountEvent extends AccountEvent {}
 
-class RegistrationReceivedEvent extends AccountEvent{
+class RegistrationReceivedEvent extends AccountEvent {
   final RegistrationEvent state;
   RegistrationReceivedEvent({required this.state});
 }
 
-class RegistrationReceivedState extends AccountEvent{
+class RegistrationReceivedState extends AccountEvent {
   final RegistrationState state;
   RegistrationReceivedState({required this.state});
 }
@@ -30,7 +30,7 @@ class TextFieldChangedEvent extends AccountEvent {
   TextFieldChangedEvent({required this.name, required this.inputText});
 }
 
-class PushTokenEvent extends AccountEvent{
+class PushTokenEvent extends AccountEvent {
   final String pushToken;
   PushTokenEvent({required this.pushToken});
 }

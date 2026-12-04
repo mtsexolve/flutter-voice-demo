@@ -9,16 +9,13 @@ class SwitchStyled extends StatelessWidget {
     required this.labelText,
     required this.onChanged,
     required this.value,
-    });
+  });
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.start,
       children: <Widget>[
-        Text(
-          "$labelText ",
-          style: Theme.of(context).textTheme.titleSmall,
-        ),
+        Text("$labelText ", style: Theme.of(context).textTheme.titleSmall),
         Switch.adaptive(
           value: value,
           applyCupertinoTheme: true,

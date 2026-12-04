@@ -1,8 +1,8 @@
 part of 'selector_bloc.dart';
 
 enum SelectorOverride {
-  none (0),   // show Dialer or CallScreen with normal logic
-  dialer (1); // show Dialer to place new call
+  none(0), // show Dialer or CallScreen with normal logic
+  dialer(1); // show Dialer to place new call
 
   const SelectorOverride(this.value);
   final int value;
@@ -15,22 +15,17 @@ class SelectorState extends Equatable {
 
   const SelectorState.initial({
     required this.hasOngoingCall,
-    this.selectorOverride = SelectorOverride.none
+    this.selectorOverride = SelectorOverride.none,
   });
 
   const SelectorState({
     required this.hasOngoingCall,
-    required this.selectorOverride
+    required this.selectorOverride,
   });
 
   @override
-  List<Object?> get props => [
-    hasOngoingCall,
-    selectorOverride
-  ];
+  List<Object?> get props => [hasOngoingCall, selectorOverride];
 
   @override
   bool? get stringify => true;
 }
-
-
